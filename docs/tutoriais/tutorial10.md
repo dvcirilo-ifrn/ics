@@ -3,7 +3,7 @@
 Este tutorial apresenta como fazer o deploy de uma aplicação Django em uma VM (ex. Google Cloud) utilizando Docker Compose com Gunicorn, PostgreSQL e Nginx.
 
 !!! warning "Atenção!"
-    Antes de seguir este tutorial, certifique-se de que você estudou o conteúdo da aula sobre conteinerização e Docker. Este tutorial assume que você já tem uma VM criada ([Tutorial 02](tutorial02.md)) com o Docker instalado e funcionando.
+    Antes de seguir este tutorial, certifique-se de que você estudou o conteúdo da aula sobre conteinerização e Docker. Este tutorial assume que você já tem uma VM Debian criada ([Tutorial 02](tutorial02.md)).
 
 ## Visão Geral
 
@@ -377,6 +377,26 @@ Faça o *commit* e envie as alterações para o repositório (`git push`).
 
 Acesse o servidor via SSH para os próximos passos.
 
+### Instalando o Docker
+
+Instale o Docker Engine e o plugin do Docker Compose seguindo a documentação oficial para o Debian, pelo método do repositório `apt` (*Install using the apt repository*):
+
+- [Install Docker Engine on Debian](https://docs.docker.com/engine/install/debian/)
+
+Para usar o comando `docker` sem `sudo`, como nos exemplos deste tutorial, siga também a seção *Manage Docker as a non-root user* da documentação:
+
+- [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/)
+
+Verifique a instalação:
+
+```bash
+docker run hello-world
+docker compose version
+```
+
+!!! warning "Atenção!"
+    Não instale os pacotes `docker.io` ou `docker-compose` do repositório do Debian: eles são versões mais antigas, mantidas pelo Debian, e o segundo não oferece o comando `docker compose` usado neste tutorial.
+
 ### Copiando o projeto
 
 Clone o repositório na sua *home*:
@@ -445,7 +465,7 @@ docker compose exec web python manage.py check --deploy
 
 O comando lista problemas de segurança e configuração:
 
-- Avisos sobre HTTPS (`SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE` etc.) são esperados, pois este tutorial não configura HTTPS;
+- Avisos sobre HTTPS (`SECURE_SSL_REDIRECT`, `SESSION_COOKIE_SECURE` etc.) são esperados, pois este tutorial não configura HTTPS (veja o [Tutorial 06](tutorial11.md));
 - O erro `mail.E001` indica que o envio de email não foi configurado (veja a seção Email do [Tutorial 03](tutorial09.md#email-opcional));
 - Avisos sobre `SECRET_KEY` ou `DEBUG` indicam que o `.env` não foi lido corretamente.
 
@@ -557,10 +577,9 @@ docker compose logs nginx
 
 Para uso em produção, considere:
 
-- Configurar HTTPS com certificados SSL (Let's Encrypt)
+- Configurar HTTPS com certificados SSL (Let's Encrypt), seguindo a aba **Docker Compose** do [Tutorial 06](tutorial11.md)
 - Usar senhas fortes e únicas
 - Implementar backup automatizado do banco de dados
 - Configurar monitoramento e alertas
 - Usar um registry privado para as imagens Docker
 - Configurar health checks também nos containers `web` e `nginx`
-- Ao usar HTTPS atrás do Nginx, adicionar `SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")` ao `settings.py`

@@ -18,10 +18,10 @@ Os exemplos usam os seguintes nomes, que você deve substituir pelos seus:
 |---|---|
 | `<projeto>` | nome da pasta do projeto na VM (a mesma do Tutorial 04) |
 | `<user>` | seu usuário na VM (descubra com o comando `whoami`) |
-| `<servidor>` | IP externo da VM ou domínio do DuckDNS ([Tutorial 05](tutorial11.md)) |
+| `<servidor>` | IP externo da VM ou o domínio da VM ([Tutorial 05](tutorial13.md) ou [Tutorial 06](tutorial11.md#pre-requisito-um-dominio)) |
 
 !!! info "IP externo"
-    O IP externo da VM muda quando ela é desligada e ligada novamente. Se você usar o IP, terá que atualizar o *secret* `SSH_HOST` a cada mudança. Com um domínio do DuckDNS atualizado automaticamente, isso não é necessário.
+    O IP externo da VM muda quando ela é desligada e ligada novamente. Se você usar o IP, terá que atualizar o *secret* `SSH_HOST` a cada mudança. Com um domínio que acompanha o IP (DuckDNS ou nome DNS do Azure), isso não é necessário.
 
 ## Parte 1: Chave SSH para o deploy
 
