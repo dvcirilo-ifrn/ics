@@ -13,19 +13,23 @@ O HTTPS é configurado sempre no **nginx instalado na VM**, com o *certbot*. O q
 
     O nginx da VM já existe e atende o sistema. Basta configurar o domínio e o certificado nele:
 
-    ```
-    Navegador ──HTTPS──▶ nginx da VM ──▶ Gunicorn (socket)
-                         (certificado,
-                          estáticos)
+    ```mermaid
+    flowchart TD
+        A[Navegador] -- HTTPS --> B["nginx da VM<br>certificado e estáticos"]
+        B -- socket --> C[Gunicorn]
     ```
 
 === "Docker Compose (Tutorial 04)"
 
     Não há nginx na VM: quem responde na porta 80 é o container `nginx`. Neste tutorial, você instala o nginx na VM para ficar **na frente** dos containers, como proxy reverso:
 
-    ```
-    Navegador ──HTTPS──▶ nginx da VM ──HTTP──▶ container nginx ──▶ container web
-                         (certificado)  :8080  (estáticos)           (Gunicorn)
+    ```mermaid
+    flowchart TD
+        A[Navegador] -- HTTPS --> B["nginx da VM<br>certificado"]
+        subgraph Docker Compose
+            C["container nginx<br>estáticos"] --> D["container web<br>Gunicorn"]
+        end
+        B -- "HTTP, porta 8080" --> C
     ```
 
     - **nginx da VM**: recebe as requisições nas portas 80 e 443, cuida do certificado e repassa tudo para o container. Não conhece o Django nem os arquivos estáticos;

@@ -1,6 +1,6 @@
 # Domínio gratuito com DuckDNS
 
-Este tutorial apresenta como criar um subdomínio gratuito no DuckDNS apontando para uma VM do Google Cloud, e como mantê-lo atualizado quando o IP da VM muda.
+Este tutorial apresenta como criar um subdomínio gratuito no DuckDNS apontando para uma VM, e como mantê-lo atualizado quando o IP da VM muda.
 
 !!! info "Quem precisa deste tutorial?"
     Este tutorial é para quem usa uma VM **sem domínio próprio**, como no Google Cloud. Quem usa o **Azure** não precisa dele: o Azure fornece um nome DNS para a VM (`<nome>.<regiao>.cloudapp.azure.com`), configurado no [Tutorial 06](tutorial06.md#pre-requisito-um-dominio).
@@ -11,7 +11,7 @@ Os exemplos usam os seguintes nomes, que você deve substituir pelos seus:
 |---|---|
 | `<subdominio>` | nome escolhido no DuckDNS (ex. `meusite`, para `meusite.duckdns.org`) |
 | `<token>` | *token* da sua conta no DuckDNS |
-| `<ip-externo>` | IP externo da VM, exibido no console do Google Cloud |
+| `<ip-externo>` | IP externo da VM, exibido no painel do provedor de nuvem |
 
 ## Criando o subdomínio
 
@@ -25,7 +25,7 @@ Os exemplos usam os seguintes nomes, que você deve substituir pelos seus:
 
 ## Atualizando o IP automaticamente
 
-No Google Cloud, o IP externo da VM muda quando ela é desligada e ligada novamente. Para que o domínio acompanhe o IP, configure a VM para atualizar o DuckDNS periodicamente. Acesse a VM via SSH e abra o *crontab* do seu usuário:
+Em provedores como o Google Cloud, o IP externo da VM muda quando ela é desligada e ligada novamente. Para que o domínio acompanhe o IP, configure a VM para atualizar o DuckDNS periodicamente. Acesse a VM via SSH e abra o *crontab* do seu usuário:
 
 ```bash
 crontab -e
