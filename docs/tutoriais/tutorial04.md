@@ -577,7 +577,7 @@ docker compose logs nginx
 
 Para uso em produção, considere:
 
-- Configurar HTTPS com certificados SSL (Let's Encrypt), seguindo a aba **Docker Compose** do [Tutorial 06](tutorial06.md)
+- Configurar HTTPS com certificados SSL (Let's Encrypt), seguindo o [Tutorial 06](tutorial06.md)
 - Usar senhas fortes e únicas
 - Implementar backup automatizado do banco de dados
 - Configurar monitoramento e alertas
