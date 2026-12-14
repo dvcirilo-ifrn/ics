@@ -16,8 +16,8 @@
 
 - [Tutorial 01 - Instalação do Debian na VM (Virtualbox)](tutorial01.md)
 - [Tutorial 02 - Criação de Instância de VM no Google Cloud](tutorial02.md)
-- [Tutorial 03 - Deploy de sistema Django no GCloud](tutorial09.md)
-- [Tutorial 04 - Deploy de Django com Docker Compose](tutorial10.md)
-- [Tutorial 05 - Domínio gratuito com DuckDNS](tutorial13.md) (apenas Google Cloud)
-- [Tutorial 06 - Configuração de HTTPS com nginx e Let's Encrypt](tutorial11.md)
-- [Tutorial 07 - Deploy automático com GitHub Actions](tutorial12.md)
+- [Tutorial 03 - Deploy nativo de Django](tutorial03.md)
+- [Tutorial 04 - Deploy de Django com Docker Compose](tutorial04.md)
+- [Tutorial 05 - Domínio gratuito com DuckDNS](tutorial05.md) (apenas Google Cloud)
+- [Tutorial 06 - Configuração de HTTPS com nginx e Let's Encrypt](tutorial06.md)
+- [Tutorial 07 - Deploy automático com GitHub Actions](tutorial07.md)

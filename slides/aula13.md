@@ -154,7 +154,7 @@ img, table {
 # Passo a passo
 
 - O passo a passo completo do deploy está no tutorial:
-- [Deploy de sistema Django no GCloud](https://dvcirilo-ifrn.github.io/ics/tutoriais/tutorial09/)
+- [Deploy nativo de Django](https://dvcirilo-ifrn.github.io/ics/tutoriais/tutorial03/)
 
 ---
 # Referências

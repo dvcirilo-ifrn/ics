@@ -149,7 +149,7 @@ img, table {
 # Passo a passo
 
 - O passo a passo completo está no tutorial:
-- [Deploy automático com GitHub Actions](https://dvcirilo-ifrn.github.io/ics/tutoriais/tutorial12/)
+- [Deploy automático com GitHub Actions](https://dvcirilo-ifrn.github.io/ics/tutoriais/tutorial07/)
 
 ---
 # Referências

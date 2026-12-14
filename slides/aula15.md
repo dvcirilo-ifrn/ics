@@ -176,7 +176,7 @@ img, table {
 # Passo a passo
 
 - O passo a passo completo está no tutorial:
-- [Configuração de HTTPS com nginx e Let's Encrypt](https://dvcirilo-ifrn.github.io/ics/tutoriais/tutorial11/)
+- [Configuração de HTTPS com nginx e Let's Encrypt](https://dvcirilo-ifrn.github.io/ics/tutoriais/tutorial06/)
 
 ---
 # Referências
